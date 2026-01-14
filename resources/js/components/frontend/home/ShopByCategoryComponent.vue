@@ -31,8 +31,9 @@
                     >
                         <div class="relative h-40 overflow-hidden">
                             <img 
-                                :src="parentCategory.cover || '/images/placeholder-category.jpg'" 
+                                :src="parentCategory.cover || defaultCategoryImage" 
                                 :alt="parentCategory.name"
+                                @error="handleCategoryImageError($event)"
                                 class="w-full h-full object-cover object-center transform group-hover:scale-110 transition-transform duration-500"
                             />
                             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
@@ -135,6 +136,7 @@
 
 <script>
 import LoadingComponent from "../components/LoadingComponent";
+import ImageService from "../../../services/imageService";
 
 export default {
     name: "ShopByCategoryComponent",
@@ -146,6 +148,7 @@ export default {
             loading: {
                 isActive: false,
             },
+            defaultCategoryImage: ImageService.getDefault('category', 'cover'),
         };
     },
     computed: {
@@ -158,6 +161,9 @@ export default {
         getCategoryName(name) {
             // Return the category name directly
             return name;
+        },
+        handleCategoryImageError(event) {
+            ImageService.handleImageError(event, 'category', 'cover');
         }
     },
     mounted() {

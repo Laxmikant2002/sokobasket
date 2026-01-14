@@ -36,8 +36,21 @@
                 </div>
                 <PaginationComponent @pagination-change-page="wishlistProducts" :data="pagination" :limit="1" :keep-length="false"/>
             </div>
-            <div v-if="products.length === 0" class="h-[calc(65vh_-_218px)] flex items-center justify-center">
-                <img class="w-52" :src="setting.image_wishlist" alt="empty" >
+            <div v-if="products.length === 0" class="h-[calc(65vh_-_218px)] flex flex-col items-center justify-center p-4">
+                <img 
+                    class="w-52 mb-4" 
+                    :src="wishlistImage" 
+                    alt="empty wishlist"
+                    @error="handleWishlistImageError"
+                >
+                <h4 class="text-lg font-semibold text-gray-800 mb-2">{{ $t('label.empty_wishlist_title') || 'Your wishlist is empty' }}</h4>
+                <p class="text-sm text-gray-500 text-center mb-4">{{ $t('label.empty_wishlist_message') || 'Save your favorite items here for later' }}</p>
+                <router-link 
+                    :to="{ name: 'frontend.product' }"
+                    class="px-6 py-2 bg-primary text-white rounded-full font-medium hover:bg-primary/90 transition-colors"
+                >
+                    {{ $t('button.explore_products') || 'Explore Products' }}
+                </router-link>
             </div>
         </div>
     </section>
@@ -65,6 +78,7 @@ export default {
             loadingContent: {
                 isActive: false
             },
+            wishlistImageFailed: false
         }
     },
     computed: {
@@ -80,11 +94,20 @@ export default {
         setting: function () {
             return this.$store.getters['frontendSetting/lists'];
         },
+        wishlistImage: function () {
+            if (this.wishlistImageFailed) {
+                return '/images/required/empty-wishlist.gif';
+            }
+            return this.setting.image_wishlist || '/images/required/empty-wishlist.gif';
+        }
     },
     mounted() {
         this.wishlistProducts();
     },
     methods: {
+        handleWishlistImageError: function () {
+            this.wishlistImageFailed = true;
+        },
         wishlistProducts: function (page = 1) {
             this.loadingContent.isActive = true;
             this.$store.dispatch("frontendProduct/wishlistProducts", {

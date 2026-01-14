@@ -2,6 +2,7 @@
     <aside
         id="mobile-sidebar-canvas"
         class="fixed inset-0 z-30 bg-black/50 duration-500 transition-all invisible opacity-0"
+        @click.self="hideTarget('mobile-sidebar-canvas', 'canvas-active')"
     >
         <div
             class="w-full max-w-xs h-screen overflow-x-hidden overflow-y-auto bg-white duration-500 transition-all ltr:-translate-x-full rtl:translate-x-full"
@@ -20,13 +21,12 @@
                     />
                 </router-link>
 
-                <button type="button">
-                    <i
-                        @click.prevent="
-                            hideTarget('mobile-sidebar-canvas', 'canvas-active')
-                        "
-                        class="lab-line-circle-cross text-xl text-danger"
-                    ></i>
+                <button 
+                    type="button"
+                    @click.prevent="hideTarget('mobile-sidebar-canvas', 'canvas-active')"
+                    class="p-2"
+                >
+                    <i class="lab-line-circle-cross text-xl text-danger"></i>
                 </button>
             </div>
 
@@ -73,55 +73,16 @@
                         setting.site_language_switch ===
                         enums.activityEnum.ENABLE
                     "
+                    class="flex flex-col"
                 >
                     <button
-                        type="button"
-                        class="language-toggle flex items-center justify-start text-left gap-2 py-3 w-full border-b border-slate-100"
-                        @click="
-                            colspanHideShow($event, 'mobile-language-colspan')
-                        "
+                        v-for="(LoopLanguage, index) in languages"
+                        :key="index"
+                        @click.prevent="handleLanguageChange(LoopLanguage.id, LoopLanguage.code, LoopLanguage.display_mode)"
+                        class="text-base font-medium capitalize py-3 border-b border-slate-100 text-heading hover:text-primary transition-all duration-300 text-left"
                     >
-                        <img
-                            :src="language.image"
-                            alt="language"
-                            class="w-4 h-4 rounded-full"
-                        />
-                        <span
-                            class="font-medium capitalize flex-auto text-left text-heading"
-                            >{{ language.name }}</span
-                        >
-                        <i
-                            class="lab-fill-arrow-down text-sm font-bold transition-all duration-500"
-                        ></i>
+                        {{ LoopLanguage.name }}
                     </button>
-
-                    <ul
-                        id="mobile-language-colspan"
-                        class="w-full flex flex-col gap-2 mb-3 transition-all duration-500 h-0 overflow-hidden"
-                    >
-                        <li
-                            v-for="(LoopLanguage, index) in languages"
-                            :key="index"
-                            @click.prevent="
-                                changeLanguage(
-                                    LoopLanguage.id,
-                                    LoopLanguage.code,
-                                    LoopLanguage.display_mode
-                                )
-                            "
-                            class="flex items-center gap-3 px-2.5 py-2 rounded-lg w-full cursor-pointer bg-slate-100"
-                        >
-                            <img
-                                :src="LoopLanguage.image"
-                                alt="flags"
-                                class="w-4 flex-shrink-0"
-                            />
-                            <span
-                                class="text-sm font-medium capitalize flex-auto text-heading"
-                                >{{ LoopLanguage.name }}</span
-                            >
-                        </li>
-                    </ul>
                 </div>
 
                 <h4 class="text-base font-bold capitalize mb-3 !text-heading">
@@ -153,6 +114,16 @@
                         }}</span>
                     </li>
                 </ul>
+
+                <a
+                    v-if="setting.vendor_site_url"
+                    :href="setting.vendor_site_url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-center w-full mt-5 mb-5 px-4 py-3 text-sm font-semibold capitalize rounded-lg bg-yellow-400 text-gray-800 hover:bg-yellow-500 transition-all duration-300"
+                >
+                    {{ $t("label.vendor_site") || "Vendor Site" }}
+                </a>
 
                 <h4
                     class="text-base font-bold capitalize mt-3 mb-3 !text-heading"
@@ -239,10 +210,7 @@ export default {
         hideTarget: function (id, cClass) {
             targetService.hideTarget(id, cClass);
         },
-        colspanHideShow: function (e, targetId) {
-            targetService.colspanHideShow(e, targetId);
-        },
-        changeLanguage: function (id, code, mode) {
+        handleLanguageChange: function (id, code, mode) {
             this.defaultLanguage = id;
             this.$store
                 .dispatch("globalState/set", {

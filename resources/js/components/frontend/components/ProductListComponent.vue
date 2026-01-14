@@ -13,7 +13,9 @@
 
             <router-link class="overflow-hidden rounded-xl w-full"
                          :to="{ name: 'frontend.product.details', params: { slug: product.slug }}">
-                <img :src="product.cover" alt="product"
+                <img :src="product.cover || defaultProductImage" 
+                     :alt="product.name"
+                     @error="handleImageError($event)"
                      class="w-full rounded-xl transition-all duration-300 group-hover:scale-105 group-hover:rotate-3" >
             </router-link>
         </div>
@@ -67,9 +69,10 @@
 </template>
 
 <script>
-
 import starRating from "vue-star-rating";
 import router from "../../../router";
+import ImageService from "../../../services/imageService";
+
 export default {
     name: "ProductListComponent",
     components: {
@@ -83,7 +86,8 @@ export default {
     },
     data() {
         return {
-            rating: []
+            rating: [],
+            defaultProductImage: ImageService.getDefault('product', 'cover'),
         }
     },
     methods: {
@@ -99,6 +103,9 @@ export default {
                 }
             });
         },
+        handleImageError: function(event) {
+            ImageService.handleImageError(event, 'product', 'cover');
+        }
     }
 }
 </script>

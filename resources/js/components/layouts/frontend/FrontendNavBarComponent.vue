@@ -312,6 +312,18 @@
                 </div>
                 <!-- My Account End -->
 
+                <!-- Vendor Site Button Start -->
+                <a
+                    v-if="setting.vendor_site_url"
+                    :href="setting.vendor_site_url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hidden lg:inline-flex flex-shrink-0 px-4 py-2.5 text-sm font-semibold capitalize rounded-lg bg-yellow-400 text-gray-800 hover:bg-yellow-500 transition-all duration-300"
+                >
+                    {{ $t("label.vendor_site") || "Vendor Site" }}
+                </a>
+                <!-- Vendor Site Button End -->
+
                 <!-- Cart Button Start -->
                 <button
                     @click.prevent="showTarget('cart-canvas', 'canvas-active')"

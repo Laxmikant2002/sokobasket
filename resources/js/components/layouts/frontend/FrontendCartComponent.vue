@@ -1,13 +1,30 @@
 <template>
-    <aside id="cart-canvas" class="fixed inset-0 z-30 bg-black/50 duration-500 transition-all invisible opacity-0">
+    <aside id="cart-canvas" class="fixed inset-0 z-30 bg-black/50 duration-500 transition-all invisible opacity-0" @click.self="hideTarget('cart-canvas', 'canvas-active')">
         <div class="w-full max-w-md h-screen overflow-x-hidden overflow-y-auto bg-white duration-500 transition-all ms-auto ltr:translate-x-full rtl:-translate-x-full">
             <div class="py-5 flex items-center justify-between px-4 border-b border-slate-100">
                 <h3 class="text-[22px] font-bold capitalize">{{ $t('label.shopping_cart') }}</h3>
-                <button type="button" class="lab-line-circle-cross text-lg text-danger" @click.prevent="hideTarget('cart-canvas', 'canvas-active')"></button>
+                <button type="button" class="p-2" @click.prevent="hideTarget('cart-canvas', 'canvas-active')">
+                    <i class="lab-line-circle-cross text-lg text-danger"></i>
+                </button>
             </div>
 
-            <div v-if="carts.length === 0" class="h-[calc(100vh_-_218px)] flex items-center justify-center">
-                <img class="w-52" :src="setting.image_cart" alt="empty" >
+            <!-- Empty Cart State with Image -->
+            <div v-if="carts.length === 0" class="h-[calc(100vh_-_218px)] flex flex-col items-center justify-center p-4">
+                <img 
+                    class="w-52 mb-4" 
+                    :src="cartImage" 
+                    alt="empty cart"
+                    @error="handleCartImageError"
+                >
+                <h4 class="text-lg font-semibold text-gray-800 mb-2">{{ $t('label.empty_cart_title') || 'Your cart is empty' }}</h4>
+                <p class="text-sm text-gray-500 text-center mb-4">{{ $t('label.empty_cart_message') || 'Looks like you haven\'t added anything yet' }}</p>
+                <router-link 
+                    :to="{ name: 'frontend.product' }"
+                    @click.native="hideTarget('cart-canvas', 'canvas-active')"
+                    class="px-6 py-2 bg-primary text-white rounded-full font-medium hover:bg-primary/90 transition-colors"
+                >
+                    {{ $t('button.start_shopping') || 'Start Shopping' }}
+                </router-link>
             </div>
 
             <ul v-if="carts.length > 0" class="p-4 h-[calc(100vh_-_218px)] overflow-y-auto">
@@ -69,11 +86,14 @@
 <script>
 import targetService from "../../../services/targetService";
 import appService from "../../../services/appService";
+import notificationService from "../../../services/notificationService";
 
 export default {
     name: "FrontendCartComponent",
     data() {
-        return {}
+        return {
+            cartImageFailed: false
+        }
     },
     computed: {
         setting: function () {
@@ -85,7 +105,12 @@ export default {
         subtotal: function () {
             return this.$store.getters['frontendCart/subtotal'];
         },
-
+        cartImage: function () {
+            if (this.cartImageFailed) {
+                return '/images/required/empty-cart.gif';
+            }
+            return this.setting.image_cart || '/images/required/empty-cart.gif';
+        }
     },
     methods: {
         hideTarget: function (id, cClass) {
@@ -96,6 +121,9 @@ export default {
         },
         currencyFormat(amount, decimal, currency, position) {
             return appService.currencyFormat(amount, decimal, currency, position);
+        },
+        handleCartImageError: function () {
+            this.cartImageFailed = true;
         },
         quantityUp: function (id, product, e) {
             let quantity = e.target.value;
@@ -119,6 +147,8 @@ export default {
                 quantity--;
             }
             this.$store.dispatch('frontendCart/quantity', {id: id, status: quantity}).then().catch();
+            // Play subtle click sound
+            notificationService.playSound('click');
         },
         quantityDecrement: function (id, product) {
             let quantity = product.quantity;
@@ -127,9 +157,13 @@ export default {
                 quantity = 1;
             }
             this.$store.dispatch('frontendCart/quantity', {id: id, status: quantity}).then().catch();
+            // Play subtle click sound
+            notificationService.playSound('click');
         },
         removeProduct: function(id) {
             this.$store.dispatch('frontendCart/remove', {id: id}).then().catch();
+            // Play remove sound
+            notificationService.playRemoveFromCartSound();
         }
     }
 }

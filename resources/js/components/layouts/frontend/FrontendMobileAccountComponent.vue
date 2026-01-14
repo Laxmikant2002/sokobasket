@@ -1,13 +1,13 @@
 <template>
-    <aside id="mobile-profile-canvas" class="fixed inset-0 z-30 bg-black/50 duration-500 transition-all invisible opacity-0">
+    <aside id="mobile-profile-canvas" class="fixed inset-0 z-30 bg-black/50 duration-500 transition-all invisible opacity-0" @click.self="hideTarget('mobile-profile-canvas', 'canvas-active')">
         <div class="w-full max-w-xs h-screen overflow-x-hidden overflow-y-auto bg-white duration-500 transition-all ltr:-translate-x-full rtl:translate-x-full">
             <div class="py-4 flex items-center justify-between px-4 border-b border-slate-100">
                 <router-link :to="{ name: 'frontend.home' }" class="router-link-active router-link-exact-active flex-shrink-0">
                     <img class="w-28 sm:w-32" :src="setting.theme_logo" alt="logo" >
                 </router-link>
 
-                <button type="button">
-                    <i @click.prevent="hideTarget('mobile-profile-canvas', 'canvas-active')" class="lab-line-circle-cross text-xl text-danger"></i>
+                <button type="button" class="p-2" @click.prevent="hideTarget('mobile-profile-canvas', 'canvas-active')">
+                    <i class="lab-line-circle-cross text-xl text-danger"></i>
                 </button>
             </div>
 

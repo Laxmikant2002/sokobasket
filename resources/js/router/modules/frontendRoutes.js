@@ -26,6 +26,7 @@ import CheckoutPaymentComponent from "../../components/frontend/checkout/payment
 import PaymentHeaderComponent from "../../components/frontend/checkout/payment/HeaderComponent";
 import ProductReviewComponent from "../../components/frontend/account/review/ProductReviewComponent";
 import MostPopularProductComponent from "../../components/frontend/product/MostPopularProductComponent.vue";
+import OrderConfirmationComponent from "../../components/frontend/checkout/OrderConfirmationComponent.vue";
 
 export default [
   {
@@ -277,5 +278,14 @@ export default [
         }
       }
     ]
+  },
+  {
+    path: "/order-confirmation/:id",
+    component: OrderConfirmationComponent,
+    name: "frontend.orderConfirmation",
+    meta: {
+      isFrontend: true,
+      auth: true
+    }
   }
 ];
