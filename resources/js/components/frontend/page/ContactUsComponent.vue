@@ -12,7 +12,7 @@
                     <i class="lab lab-line-branches text-white !text-xs"></i>
                 </span>
                 <h3 class="font-medium leading-6">
-                    {{ $t(`label.${outlet.name}`) }}
+                    {{ outlet.name }}
                 </h3>
             </div>
             <ul class="flex flex-col gap-2">
@@ -20,17 +20,17 @@
                     <i class="lab lab-line-location lab-font-size-14"></i>
                     <span class="text-sm leading-6 text-heading">
                         <span v-if="outlet.address">{{
-                            $t(`label.${outlet.address}`)
+                            outlet.address
                         }}</span>
                         <span class="block">
                             <span v-if="outlet.city"
-                                >{{ $t(`label.${outlet.city}`) }},</span
+                                >{{ outlet.city }},</span
                             >
                             <span v-if="outlet.state"
-                                >{{ $t(`label.${outlet.state}`) }},</span
+                                >{{ outlet.state }},</span
                             >
                             <span v-if="outlet.country"
-                                >{{ $t(`label.${outlet.country}`) }},</span
+                                >{{ outlet.country }},</span
                             >
                             <span v-if="outlet.zip_code">{{
                                 outlet.zip_code
