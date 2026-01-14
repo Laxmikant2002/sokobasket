@@ -44,7 +44,8 @@
                     </thead>
 
                     <tbody class="border-b border-dashed border-gray-400">
-                        <tr v-if="orderProducts.length > 0" v-for="product in orderProducts" :key="product">
+                        <template v-if="orderProducts.length > 0">
+                        <tr v-for="product in orderProducts" :key="product.id">
                             <td class="text-left font-normal align-top py-1">
                                 <p class="text-xs leading-5 text-heading">{{ product.quantity }}</p>
                             </td>
@@ -60,6 +61,7 @@
                                 </p>
                             </td>
                         </tr>
+                        </template>
                     </tbody>
                 </table>
 

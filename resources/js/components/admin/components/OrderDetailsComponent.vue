@@ -142,8 +142,9 @@
                 <div class="p-4 border-b">
                     <h3 class="font-medium text-sm leading-6 capitalize mb-4">{{ $t('label.order_details') }}</h3>
                     <div class="pl-3">
+                        <template v-if="orderProducts.length > 0">
                         <div class="mb-3 pb-3 border-b last:mb-0 last:pb-0 last:border-b-0 border-gray-2"
-                            v-if="orderProducts.length > 0" v-for="product in orderProducts" :key="product">
+                            v-for="product in orderProducts" :key="product.id">
                             <div class="flex items-center gap-3 relative">
                                 <h3
                                     class="absolute top-5 -left-3 text-sm w-[26px] h-[26px] leading-[26px] text-center rounded-full text-white bg-heading">
@@ -165,6 +166,7 @@
                                 </div>
                             </div>
                         </div>
+                        </template>
                     </div>
                 </div>
                 <div class="p-4">

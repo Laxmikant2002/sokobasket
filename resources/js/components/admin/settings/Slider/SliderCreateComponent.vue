@@ -218,7 +218,6 @@ export default {
 
                 const tempId = this.$store.getters["slider/temp"].temp_id;
                 this.loading.isActive = true;
-                console.log("-----", fd);
                 this.$store
                     .dispatch("slider/save", {
                         form: fd,

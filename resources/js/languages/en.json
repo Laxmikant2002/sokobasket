@@ -638,7 +638,35 @@
         "telesign_sender_id" : "Telesign Sender Id",
         "telesign_status" : "Telesign Status",
         "manager" : "Manager",
-        "pos_operator" : "POS Operator"
+        "pos_operator" : "POS Operator",
+        "just_landed" : "Just Landed",
+        "new_arrivals" : "New Arrivals",
+        "view_all" : "View All",
+        "new" : "New",
+        "explore" : "Explore",
+        "shop_by_category" : "Shop by Category",
+        "trending" : "Trending",
+        "best_sellers" : "Best Sellers",
+        "sale" : "Sale",
+        "sold" : "Sold",
+        "limited_offer" : "Limited Offer",
+        "shop_the_look" : "Shop the Look",
+        "enter_email" : "Enter your email",
+        "subscribing" : "Subscribing...",
+        "welcome_to_store" : "Welcome to Our Store",
+        "shop_now" : "Shop Now",
+        "quick_view" : "Quick View",
+        "free_shipping" : "Free Shipping",
+        "free_shipping_desc" : "On orders over $50",
+        "easy_returns" : "Easy Returns",
+        "easy_returns_desc" : "30-day return policy",
+        "secure_payment" : "Secure Payment",
+        "secure_payment_desc" : "100% protected transactions",
+        "support_24_7" : "24/7 Support",
+        "support_24_7_desc" : "Always here to help",
+        "newsletter_title" : "Join Our Newsletter",
+        "newsletter_subtitle" : "Subscribe and get 10% off your first order",
+        "more" : "more"
     },
     "button": {
         "add": "Add",
@@ -736,7 +764,11 @@
         "add_payment" : "Add Payment",
         "view_payments" : "View Payments",
         "go_back" : "Go Back",
-        "let_me_check" : "Let me check"
+        "let_me_check" : "Let me check",
+        "shop_all" : "Shop All",
+        "browse_all_categories" : "Browse All Categories",
+        "shop_now" : "Shop Now",
+        "quick_view" : "Quick View"
     },
     "number": {
         "10": "10",
@@ -805,7 +837,14 @@
         "please_check_your_order_list" : "Please check your order list.",
         "for_quick_demo" : "For quick demo login click below",
         "file_update_success": "File update successfully",
-        "©2025 Zotehapa İnc. Her Hakkı Saklıdır.":"©2025 Zotehapa Inc. All Rights Reserved."
+        "©2025 Zotehapa İnc. Her Hakkı Saklıdır.":"©2025 Zotehapa Inc. All Rights Reserved.",
+        "discover_latest_additions" : "Discover our latest additions",
+        "find_your_perfect_style" : "Find your perfect style from our curated collections",
+        "newsletter_success" : "Thank you for subscribing! You'll receive 10% off your first order.",
+        "subscribe_success" : "Successfully subscribed to our newsletter!",
+        "subscribe_error" : "Failed to subscribe. Please try again.",
+        "most_loved_products" : "Most loved products by our customers",
+        "browse_collections" : "Browse our curated collections and find what you're looking for"
     },
     "category":{
   "Electronics": "Electronics",
@@ -1575,5 +1614,21 @@
     "Efficient customer support from passionate team":"Efficient customer support from passionate team...",
     "Fast and convenient door to door delivery":"Fast and convenient door to door delivery",
     "Different secure payment methods available":"Different secure payment methods available.."
+},
+"trust": {
+    "free_shipping": "Free Shipping",
+    "free_shipping_desc": "On orders over $50",
+    "easy_returns": "Easy Returns",
+    "easy_returns_desc": "30-day return policy",
+    "secure_payment": "Secure Payment",
+    "secure_payment_desc": "100% protected transactions",
+    "support_24_7": "24/7 Support",
+    "support_24_7_desc": "Always here to help"
+},
+"newsletter": {
+    "title": "Join Our Newsletter",
+    "subtitle": "Subscribe and get 10% off your first order",
+    "privacy_note": "By subscribing, you agree to our Privacy Policy and consent to receive updates.",
+    "discount_offer": "OFF your first order"
 }
 }

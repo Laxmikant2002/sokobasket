@@ -14,7 +14,7 @@
                 :class="!icon ? 'font-medium' : ''"
             >
                 <i v-if="icon" class="lab lab-line-chevron-right"></i>
-                {{ $t(`category.${category.name}`) }}
+                {{ category.name }}
             </router-link>
             <MenuChildrenComponent
                 :icon="true"

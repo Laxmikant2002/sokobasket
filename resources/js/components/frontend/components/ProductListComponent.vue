@@ -1,5 +1,6 @@
 <template>
-    <div v-if="products.length > 0" v-for="product in products"
+    <template v-if="products.length > 0">
+    <div v-for="product in products" :key="product.id"
          class="sm:p-2 miron rounded-2xl sm:shadow-card transition-all duration-300 sm:hover:shadow-hover group">
         <div class="relative overflow-hidden rounded-xl isolate">
             <label class="capitalize text-xs font-semibold rounded-xl py-1 px-2 shadow-badge absolute top-3 left-3 z-10 bg-secondary text-white"
@@ -21,7 +22,7 @@
             <h3 class="capitalize text-base font-semibold whitespace-nowrap transition-all duration-300 hover:text-primary">
                 <router-link class="block overflow-hidden text-ellipsis"
                              :to="{ name: 'frontend.product.details', params: { slug: product.slug }}">
-                    {{ $t(`category.${product.name}`) }}
+                    {{ product.name }}
                 </router-link>
             </h3>
 
@@ -62,6 +63,7 @@
             </h4>
         </div>
     </div>
+    </template>
 </template>
 
 <script>
@@ -74,7 +76,10 @@ export default {
         starRating
     },
     props: {
-        "products": "object",
+        products: {
+            type: Array,
+            default: () => []
+        }
     },
     data() {
         return {

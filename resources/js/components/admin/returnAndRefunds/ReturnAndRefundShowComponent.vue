@@ -46,8 +46,9 @@
                     </div>
                     <div class="db-card-body p-0">
                         <div class="pl-8 py-4 pr-4">
+                            <template v-if="returnProducts.length > 0">
                             <div class="mb-3 pb-3 border-b last:mb-0 last:border-b-0 border-gray-2"
-                                v-if="returnProducts.length > 0" v-for="product in returnProducts" :key="product">
+                                v-for="product in returnProducts" :key="product.id">
                                 <div class="flex items-center gap-3 relative">
                                     <h3
                                         class="absolute top-5 ltr:-left-3 rtl:-right-3 text-sm w-[26px] h-[26px] leading-[26px] text-center rounded-full text-white bg-heading">
@@ -69,6 +70,7 @@
                                     </div>
                                 </div>
                             </div>
+                            </template>
                         </div>
                         <div class="flex items-center justify-between p-4 border-t border-dashed border-[#EFF0F6]">
                             <h4 class="text-sm leading-6 font-bold capitalize">{{ $t('label.total') }}</h4>

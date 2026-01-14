@@ -33,7 +33,7 @@
                         <span
                             class="text-sm sm:text-xl font-medium capitalize text-center py-2 px-3 overflow-hidden whitespace-nowrap text-ellipsis block rounded-bl-2xl rounded-br-2xl group-hover:text-primary"
                         >
-                            {{ $t(`category.${category.name}`) }}
+                            {{ category.name }}
                         </span>
                     </router-link>
                 </SwiperSlide>

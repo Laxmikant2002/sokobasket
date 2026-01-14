@@ -25,8 +25,8 @@
 
             <div v-if="orderType === orderTypeEnum.PICK_UP" class="mb-6 rounded-2xl shadow-card">
                 <h4 class="font-bold capitalize p-4 border-b border-gray-100">{{ $t('label.store_location') }}</h4>
-
-                <div v-if="outlets.length > 0" v-for="outlet in outlets" class="px-4 pt-4">
+                <template v-if="outlets.length > 0">
+                <div v-for="outlet in outlets" :key="outlet.id" class="px-4 pt-4">
                     <div class="flex p-2 border transition-all rounded-lg" :class=" outlet.id === modelOutlet.id ? 'border-primary/50 bg-[#FFF4F1]' : 'border-[#F7F7F7] bg-[#F7F7F7]'">
                         <input type="radio" @change="outletAddress($event)" :id="outlet.name" :name="outlet.name" :value="outlet" :key="outlet" v-model="modelOutlet">
                         <label :for="outlet.name" class="px-2 text-sm capitalize cursor-pointer ">
@@ -34,6 +34,7 @@
                         </label>
                     </div>
                 </div>
+                </template>
             </div>
 
             <AddressComponent v-if="orderType === orderTypeEnum.DELIVERY" :slug="'shipping'"

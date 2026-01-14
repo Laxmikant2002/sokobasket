@@ -13,11 +13,11 @@
                     }"
                     class="text-base font-medium capitalize transition-all duration-500 hover:text-primary"
                 >
-                    {{ $t(`category.${category.name}`) }}
+                    {{ category.name }}
                 </router-link>
 
                 <span v-else class="text-base font-medium capitalize text-text">
-                    {{ $t(`category.${category.name}`) }}
+                    {{ category.name }}
                 </span>
             </li>
         </ul>

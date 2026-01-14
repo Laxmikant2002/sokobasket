@@ -2,8 +2,8 @@
     <h2 class="capitalize text-2xl font-bold mb-7 text-primary">{{ $t('menu.addresses') }}</h2>
     <div class="p-6 rounded-2xl shadow-card bg-white">
         <div class="row">
-            
-            <div class="col-12 sm:col-6" v-if="addresses.length > 0" v-for="address in addresses" :key="address">
+            <template v-if="addresses.length > 0">
+            <div class="col-12 sm:col-6" v-for="address in addresses" :key="address.id">
                 <div class="py-3 px-4 rounded-2xl bg-[#F7F7F7]">
                     <div class="flex items-center justify-between mb-1">
                         <h3 class="text-sm font-medium capitalize whitespace-nowrap overflow-hidden text-ellipsis">
@@ -32,6 +32,7 @@
                     </p>
                 </div>
             </div>
+            </template>
             <div class="col-12 sm:col-6">
                 <AddressCreateComponent :props="address" />
             </div>

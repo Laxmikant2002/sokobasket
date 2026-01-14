@@ -1,41 +1,58 @@
 <template>
-    <SliderComponent />
+    <!-- Promo Bar - Thin top banner with rotating messages -->
+    <PromoBarComponent />
 
-    <CategoryComponent />
+    <!-- Hero Section - Full-width auto-rotating banner -->
+    <HeroSliderComponent />
 
-    <PromotionComponent />
+    <!-- New Arrivals - Right after hero (impulse buys) -->
+    <NewArrivalsComponent />
 
+    <!-- Shop by Category - Hierarchical Mega Menu Style -->
+    <ShopByCategoryComponent />
+
+    <!-- Promotional Banners - Side by side promo cards -->
+    <PromoBannersComponent />
+
+    <!-- Product Sections from Admin -->
     <ProductSectionComponent />
 
-    <MostPopularComponent />
-
+    <!-- Flash Sale Section -->
     <FlashSaleComponent />
 
+    <!-- Popular Brands -->
     <ProductBrandComponent />
 
+    <!-- Benefits Section -->
     <BenefitComponent />
 </template>
 
 <script>
+// New Modern Components
+import PromoBarComponent from "./PromoBarComponent.vue";
+import HeroSliderComponent from "./HeroSliderComponent.vue";
+import NewArrivalsComponent from "./NewArrivalsComponent.vue";
+import ShopByCategoryComponent from "./ShopByCategoryComponent.vue";
+import PromoBannersComponent from "./PromoBannersComponent.vue";
 
-import SliderComponent from "./SliderComponent.vue";
-import CategoryComponent from "./CategoryComponent.vue";
-import PromotionComponent from "./PromotionComponent.vue";
+// Existing Components
 import BenefitComponent from "./BenefitComponent.vue";
 import ProductSectionComponent from "./ProductSectionComponent.vue";
 import FlashSaleComponent from "./FlashSaleComponent.vue";
 import ProductBrandComponent from "./ProductBrandComponent.vue";
-import MostPopularComponent from "./MostPopularComponent.vue";
 
 export default {
     name: "HomeComponent",
     components: {
-        MostPopularComponent,
+        // New Components
+        PromoBarComponent,
+        HeroSliderComponent,
+        NewArrivalsComponent,
+        ShopByCategoryComponent,
+        PromoBannersComponent,
+        // Existing Components
         FlashSaleComponent,
         BenefitComponent,
-        SliderComponent,
-        CategoryComponent,
-        PromotionComponent,
         ProductSectionComponent,
         ProductBrandComponent
     }

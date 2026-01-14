@@ -1,10 +1,11 @@
 <template>
     <header
-        :class="
-            isSticky === true
-                ? 'fixed top-0 left-0 z-30 w-full mb-5 sm:mb-8 shadow-xs bg-white'
-                : 'mb-5 sm:mb-8 shadow-xs bg-white'
-        "
+        :class="[
+            'transition-all duration-300 z-40',
+            isSticky 
+                ? 'fixed top-0 left-0 w-full shadow-lg bg-white' 
+                : 'relative shadow-xs bg-white'
+        ]"
     >
         <div class="container py-3.5 px-4 lg:py-0">
             <div class="flex items-center justify-between gap-2">
@@ -13,9 +14,7 @@
                     <button
                         type="button"
                         class="leading-none block lg:hidden"
-                        @click.prevent="
-                            showTarget('mobile-sidebar-canvas', 'canvas-active')
-                        "
+                        @click.prevent="showTarget('mobile-sidebar-canvas', 'canvas-active')"
                     >
                         <i class="lab-line-humburger text-xl"></i>
                     </button>
@@ -65,6 +64,7 @@
                             <!-- Button to Toggle the Dropdown -->
                             <button
                                 type="button"
+                                @mouseover="showDropdown = true"
                                 class="header-nav-menu down-arrow"
                                 @click="showDropdown = !showDropdown"
                             >
@@ -75,41 +75,30 @@
                             <transition name="fade">
                                 <div
                                     v-if="showDropdown"
-                                    class="fixed top-[64px] left-0 z-10 w-full origin-top transition-all duration-300"
+                                    class="absolute ltr:left-0 rtl:right-0 z-10 origin-top transition-all duration-300 top-full"
+                                    style="min-width: 500px;"
                                 >
                                     <div
-                                        class="container"
                                         @mouseleave="showDropdown = false"
                                     >
                                         <div
-                                            class="w-full rounded-b-2xl shadow-paper bg-white"
+                                            class="rounded-b-2xl shadow-paper bg-white"
                                         >
                                             <nav
                                                 class="w-full flex items-center justify-center"
                                             >
                                                 <div
-                                                    v-for="(
-                                                        category, index
-                                                    ) in categories"
+                                                    v-for="(category, index) in categories"
                                                     :key="index"
-                                                    @click.prevent="
-                                                        handleCategoryClick(
-                                                            category.slug
-                                                        )
-                                                    "
-                                                    class="text-center capitalize text-sm font-semibold tracking-wide px-5 py-4 transition-all duration-300 relative before:content-[''] before:absolute before:bottom-0 before:left-0 before:h-0.5 before:bg-primary hover:text-primary"
+                                                    @click.prevent="handleCategoryClick(category.slug)"
+                                                    @mouseover="activeTab = 'category_' + category.slug"
+                                                    class="text-center capitalize text-sm font-semibold tracking-wide px-8 py-4 transition-all duration-300 relative before:content-[''] before:absolute before:bottom-0 before:left-0 before:h-0.5 before:bg-primary hover:text-primary cursor-pointer"
                                                     :class="{
                                                         'text-center text-primary before:w-full before:transition-all before:duration-300':
-                                                            activeTab ===
-                                                            'category_' +
-                                                                category.slug,
+                                                            activeTab === 'category_' + category.slug,
                                                     }"
                                                 >
-                                                    {{
-                                                        $t(
-                                                            `category.${category.name}`
-                                                        )
-                                                    }}
+                                                    {{ category.name }}
                                                 </div>
                                             </nav>
                                             <div
@@ -117,84 +106,64 @@
                                                 :key="category.slug"
                                             >
                                                 <div
-                                                    v-if="
-                                                        category.children
-                                                            .length > 0
-                                                    "
+                                                    v-if="category.children && category.children.length > 0"
                                                     :class="{
-                                                        block:
-                                                            activeTab ===
-                                                            'category_' +
-                                                                category.slug,
-                                                        hidden:
-                                                            activeTab !==
-                                                            'category_' +
-                                                                category.slug,
+                                                        block: activeTab === 'category_' + category.slug,
+                                                        hidden: activeTab !== 'category_' + category.slug,
                                                     }"
-                                                    class="flex items-start gap-5 pb-5 border-t border-gray-200"
+                                                    class="flex items-start gap-4 p-4 border-t border-gray-200"
                                                 >
-                                                    <div
-                                                        class="w-60 h-80 flex-shrink-0 pt-5 ltr:pl-5 rtl:pr-5"
-                                                    >
+                                                    <div class="w-32 h-40 flex-shrink-0">
                                                         <img
                                                             class="w-full h-full object-top object-cover rounded-lg"
-                                                            :src="
-                                                                category.cover
-                                                            "
+                                                            :src="category.cover || '/images/default/category/cover.png'"
                                                             alt="category"
-                                                        />
+                                                            @error="$event.target.src = '/images/default/category/cover.png'"
                                                     </div>
-                                                    <div
-                                                        class="w-full h-80 thin-scrolling pt-5 ltr:pr-5 rtl:pl-5"
-                                                    >
-                                                        <div
-                                                            class="w-full grid gap-5 grid-cols-3"
-                                                        >
+                                                    <div class="flex-1">
+                                                        <div class="grid gap-3 grid-cols-2">
                                                             <div
                                                                 v-for="children in category.children"
-                                                                :key="
-                                                                    children.slug
-                                                                "
+                                                                :key="children.slug"
                                                                 class="self-start"
                                                             >
-                                                                <h3
-                                                                    class="text-sm font-semibold capitalize pb-3 border-b border-slate-200"
-                                                                >
+                                                                <h3 class="text-sm font-semibold capitalize pb-2 border-b border-slate-200">
                                                                     <router-link
                                                                         :to="{
                                                                             name: 'frontend.product',
-                                                                            query: {
-                                                                                category:
-                                                                                    children.slug,
-                                                                            },
+                                                                            query: { category: children.slug },
                                                                         }"
                                                                         class="hover:text-primary transition-all duration-300"
+                                                                        @click="showDropdown = false"
                                                                     >
-                                                                        {{
-                                                                            $t(
-                                                                                `category.${children.name}`
-                                                                            )
-                                                                        }}
+                                                                        {{ children.name }}
                                                                     </router-link>
                                                                 </h3>
                                                                 <nav
-                                                                    v-if="
-                                                                        children
-                                                                            .children
-                                                                            .length >
-                                                                        0
-                                                                    "
+                                                                    v-if="children.children && children.children.length > 0"
                                                                     class="flex flex-col mt-2"
                                                                 >
-                                                                    <MenuChildrenComponent
-                                                                        :categories="
-                                                                            children.children
-                                                                        "
-                                                                    />
+                                                                    <MenuChildrenComponent :categories="children.children" />
                                                                 </nav>
                                                             </div>
                                                         </div>
                                                     </div>
+                                                </div>
+                                                <!-- Show message if category has no subcategories -->
+                                                <div
+                                                    v-else-if="activeTab === 'category_' + category.slug"
+                                                    class="p-4 border-t border-gray-200 text-center"
+                                                >
+                                                    <router-link
+                                                        :to="{
+                                                            name: 'frontend.product',
+                                                            query: { category: category.slug },
+                                                        }"
+                                                        class="text-primary hover:underline"
+                                                        @click="showDropdown = false"
+                                                    >
+                                                        View all {{ category.name }} products →
+                                                    </router-link>
                                                 </div>
                                             </div>
                                         </div>
@@ -220,305 +189,136 @@
                             <router-link
                                 class="header-nav-menu"
                                 :class="
-                                    checkIsPathAndRoutePathSame(
-                                        '/page/gizlilik-politikasi'
-                                    )
+                                    checkIsPathAndRoutePathSame('/flash-sale')
                                         ? 'router-link-active router-link-exact-active'
                                         : ''
                                 "
-                                :to="{
-                                    name: 'frontend.page',
-                                    params: { slug: 'gizlilik-politikasi' },
-                                }"
+                                :to="{ name: 'frontend.flashSale.products' }"
                             >
-                                {{ $t("label.Contact") }}
-                            </router-link>
-                        </li>
-                        <li class="header-nav-item">
-                            <router-link
-                                class="header-nav-menu"
-                                :class="
-                                    checkIsPathAndRoutePathSame(
-                                        '/page/about-us'
-                                    )
-                                        ? 'router-link-active router-link-exact-active'
-                                        : ''
-                                "
-                                :to="{
-                                    name: 'frontend.page',
-                                    params: { slug: 'about-us' },
-                                }"
-                            >
-                                {{ $t("label.About_Us") }}
+                                {{ $t("label.flash_sale") }}
                             </router-link>
                         </li>
                     </ul>
                 </nav>
                 <!-- MenuBar End -->
-                <!--Become a Vendor Start-->
-                <!-- component -->
-                <a
-                    href="#"
-                    @click="handleVendors()"
-                    class="group relative inline-block overflow-hidden rounded border text-orange-400 bg-orange-400 px-12 py-2 text-bold text-white font-medium text-slate-800 hover:text-violet-600 focus:outline-none focus:ring active:bg-orange-600 hover:bg-orange-600 active:text-white"
-                >
-                    <span
-                        class="ease absolute left-0 top-0 h-0 w-0 border-t-2 border-violet-600 transition-all duration-200 group-hover:w-full"
-                    ></span>
-                    <span
-                        class="ease absolute right-0 top-0 h-0 w-0 border-r-2 border-violet-600 transition-all duration-200 group-hover:h-full"
-                    ></span>
-                    <span
-                        class="ease absolute bottom-0 right-0 h-0 w-0 border-b-2 border-violet-600 transition-all duration-200 group-hover:w-full"
-                    ></span>
-                    <span
-                        class="ease absolute bottom-0 left-0 h-0 w-0 border-l-2 border-violet-600 transition-all duration-200 group-hover:h-full"
-                    ></span>
-                    Become a Vendor
-                </a>
-                <!--Become a Vendor ENd-->
 
-                <!-- Language Start -->
-                <div
-                    v-if="
-                        setting.site_language_switch ===
-                        enums.activityEnum.ENABLE
-                    "
-                    class="relative group hidden lg:block"
+                <!-- Desktop Search Start -->
+                <form
+                    @submit.prevent="search"
+                    class="place-item-center justify-center hidden md:w-full lg:w-96 h-10 rounded-3xl lg:flex items-center gap-2 px-4 pb-2 border border-gray-100 bg-gray-100 transition-all duration-300 focus-within:border-primary focus-within:bg-white"
+                    style="margin: 0 auto"
                 >
+                    <button class="lab-line-search text-lg flex-shrink-0"></button>
+                    <input
+                        v-model="searchProduct"
+                        class="w-full h-full"
+                        type="search"
+                        :placeholder="$t('label.search') + '...'"
+                    />
+                </form>
+                <!-- Desktop Search End -->
+
+                <!-- Language Selector Start -->
+                <div class="hidden lg:block relative group" @mouseleave="showLanguage = false">
                     <button
                         type="button"
-                        class="flex items-center gap-2 py-5 down-arrow"
+                        @mouseover="showLanguage = true"
+                        class="flex items-center gap-1 px-3 py-2 text-sm font-medium text-heading hover:text-primary transition-all duration-300"
                     >
-                        <img
-                            :src="language.image"
-                            alt="language"
-                            class="w-4 h-4 rounded-full"
-                        />
-                        <span class="font-semibold capitalize">{{
-                            language.name
-                        }}</span>
+                        <i class="fa-solid fa-globe text-lg"></i>
+                        <span class="uppercase">{{ currentLanguageCode }}</span>
+                        <i class="fa-solid fa-chevron-down text-xs"></i>
                     </button>
-
-                    <ul
-                        class="w-40 absolute top-16 ltr:right-0 rtl:left-0 shadow-paper rounded-lg z-10 p-2 bg-white transition-all duration-300 origin-top scale-y-0 group-hover:scale-y-100"
-                    >
-                        <li
-                            v-for="(LoopLanguage, index) in languages"
-                            :key="index"
-                            @click.prevent="
-                                changeLanguage(
-                                    LoopLanguage.id,
-                                    LoopLanguage.code,
-                                    LoopLanguage.display_mode
-                                )
-                            "
-                            class="flex items-center gap-3 px-2 py-1.5 rounded-lg relative w-full cursor-pointer transition-all duration-300 hover:bg-slate-100"
+                    <transition name="fade">
+                        <div
+                            v-if="showLanguage"
+                            class="absolute top-full ltr:right-0 rtl:left-0 w-40 pt-2 z-10"
                         >
-                            <img
-                                :src="LoopLanguage.image"
-                                alt="flags"
-                                class="w-4 flex-shrink-0"
-                            />
-                            <span
-                                class="text-sm font-medium capitalize flex-auto"
-                                >{{ LoopLanguage.name }}</span
-                            >
-                        </li>
-                    </ul>
+                            <div class="w-full rounded-lg shadow-paper bg-white py-2">
+                                <button
+                                    v-for="language in languages"
+                                    :key="language.id"
+                                    @click="changeLanguage(language.id, language.code, language.display_mode)"
+                                    class="w-full flex items-center gap-2 text-sm font-medium capitalize py-2 px-4 hover:bg-gray-100 transition-all duration-300"
+                                    :class="{ 'text-primary': defaultLanguage === language.id }"
+                                >
+                                    <img v-if="language.image" :src="language.image" :alt="language.name" class="w-5 h-4 object-cover rounded" />
+                                    {{ language.name }}
+                                </button>
+                            </div>
+                        </div>
+                    </transition>
                 </div>
-                <!-- Language End -->
+                <!-- Language Selector End -->
 
                 <!-- Wishlist Start -->
                 <router-link
-                    class="hidden lg:block relative"
                     :to="{ name: 'frontend.wishlist' }"
+                    class="hidden lg:flex flex-shrink-0 relative"
                 >
-                    <i class="lab-line-heart text-xl"></i>
-                    <span
-                        v-if="wishlists.length > 0"
-                        class="absolute top-2 ltr:-right-2 rtl:-left-2 text-[10px] font-medium h-4 px-1 !leading-[14px] text-center rounded-full border border-white text-white bg-primary"
-                    >
-                        {{ wishlists.length }}
-                    </span>
+                    <i class="lab-line-heart text-xl w-10 h-10 !leading-10 text-center rounded-full bg-gray-100 text-heading hover:bg-primary hover:text-white transition-all duration-300"></i>
                 </router-link>
-                <!-- WishList End -->
+                <!-- Wishlist End -->
 
                 <!-- My Account Start -->
-                <div class="relative hidden lg:block group">
+                <div class="hidden lg:block relative group" @mouseleave="showAccount = false">
                     <button
                         type="button"
-                        class="lab-line-user text-xl py-5"
-                    ></button>
-                    <div
-                        v-if="logged"
-                        class="w-60 absolute top-15 ltr:-right-10 rtl:-left-10 z-10 rounded-2xl overflow-hidden shadow-card bg-white transition-all duration-300 origin-top scale-y-0 group-hover:scale-y-100"
+                        @mouseover="showAccount = true"
+                        class="flex items-center gap-2"
                     >
+                        <i class="lab-line-user text-xl w-10 h-10 !leading-10 text-center rounded-full bg-gray-100 text-heading group-hover:bg-primary group-hover:text-white transition-all duration-300"></i>
+                    </button>
+                    <transition name="fade">
                         <div
-                            class="flex items-center gap-3 p-4 border-b border-[#EFF0F6]"
+                            v-if="showAccount"
+                            class="absolute top-full ltr:right-0 rtl:left-0 w-56 pt-2 z-10"
                         >
-                            <img
-                                :src="profile.image"
-                                alt="avatar"
-                                class="w-11 h-11 rounded-full object-cover flex-shrink-0"
-                            />
-                            <dl class="w-full">
-                                <dt
-                                    class="font-semibold capitalize whitespace-nowrap mb-0.5"
-                                >
-                                    {{ textShortener(profile.name, 20) }}
-                                </dt>
-                                <dd
-                                    class="text-sm font-medium whitespace-nowrap text-text"
-                                    v-if="profile.phone"
-                                >
-                                    {{ profile.country_code
-                                    }}{{ profile.phone }}
-                                </dd>
-                            </dl>
+                            <div class="w-full rounded-lg shadow-paper bg-white p-4">
+                                <div v-if="logged" class="flex flex-col gap-2">
+                                    <router-link
+                                        :to="{ name: 'frontend.account' }"
+                                        class="flex items-center gap-2 text-sm font-medium capitalize py-2 px-3 rounded-lg hover:bg-gray-100 transition-all duration-300"
+                                    >
+                                        <i class="lab-line-user text-lg"></i>
+                                        {{ $t("label.my_account") }}
+                                    </router-link>
+                                    <router-link
+                                        :to="{ name: 'frontend.account.orderHistory' }"
+                                        class="flex items-center gap-2 text-sm font-medium capitalize py-2 px-3 rounded-lg hover:bg-gray-100 transition-all duration-300"
+                                    >
+                                        <i class="lab-line-bag text-lg"></i>
+                                        {{ $t("label.order_history") }}
+                                    </router-link>
+                                    <button
+                                        @click="logout"
+                                        class="flex items-center gap-2 text-sm font-medium capitalize py-2 px-3 rounded-lg hover:bg-gray-100 transition-all duration-300 text-danger"
+                                    >
+                                        <i class="lab-line-logout text-lg"></i>
+                                        {{ $t("button.logout") }}
+                                    </button>
+                                </div>
+                                <div v-else class="flex flex-col gap-2">
+                                    <router-link
+                                        :to="{ name: 'auth.login' }"
+                                        class="w-full py-2.5 text-sm font-semibold text-center capitalize rounded-lg bg-primary text-white hover:bg-primary-dark transition-all duration-300"
+                                    >
+                                        {{ $t("button.login_to_your_account") }}
+                                    </router-link>
+                                </div>
+                            </div>
                         </div>
-                        <nav class="flex flex-col py-2">
-                            <router-link
-                                v-if="
-                                    profile.role_id !==
-                                        enums.roleEnum.CUSTOMER &&
-                                    Object.keys(authDefaultPermission).length >
-                                        0
-                                "
-                                class="flex items-center gap-3 px-4 py-2 transition-all duration-500 hover:bg-gray-100"
-                                :to="{ name: 'admin.dashboard' }"
-                            >
-                                <i
-                                    class="text-sm text-[#A0A3BD] lab-fill-dashboard"
-                                ></i>
-                                <span
-                                    class="text-sm font-medium capitalize whitespace-nowrap"
-                                >
-                                    {{ $t("menu.dashboard") }}
-                                </span>
-                            </router-link>
-
-                            <router-link
-                                class="flex items-center gap-3 px-4 py-2 transition-all duration-500 hover:bg-gray-100"
-                                :to="{ name: 'frontend.account.orderHistory' }"
-                            >
-                                <i
-                                    class="text-sm text-[#A0A3BD] lab-fill-bag"
-                                ></i>
-                                <span
-                                    class="text-sm font-medium capitalize whitespace-nowrap"
-                                >
-                                    {{ $t("menu.order_history") }}
-                                </span>
-                            </router-link>
-
-                            <router-link
-                                class="flex items-center gap-3 px-4 py-2 transition-all duration-500 hover:bg-gray-100"
-                                :to="{ name: 'frontend.account.returnOrders' }"
-                            >
-                                <i
-                                    class="text-sm text-[#A0A3BD] lab-fill-refresh"
-                                ></i>
-                                <span
-                                    class="text-sm font-medium capitalize whitespace-nowrap"
-                                >
-                                    {{ $t("menu.return_orders") }}
-                                </span>
-                            </router-link>
-
-                            <router-link
-                                class="flex items-center gap-3 px-4 py-2 transition-all duration-500 hover:bg-gray-100"
-                                :to="{ name: 'frontend.account.accountInfo' }"
-                            >
-                                <i
-                                    class="text-sm text-[#A0A3BD] lab-fill-user"
-                                ></i>
-                                <span
-                                    class="text-sm font-medium capitalize whitespace-nowrap"
-                                >
-                                    {{ $t("menu.account_info") }}
-                                </span>
-                            </router-link>
-
-                            <router-link
-                                class="flex items-center gap-3 px-4 py-2 transition-all duration-500 hover:bg-gray-100"
-                                :to="{
-                                    name: 'frontend.account.changePassword',
-                                }"
-                            >
-                                <i
-                                    class="text-sm text-[#A0A3BD] lab-fill-key"
-                                ></i>
-                                <span
-                                    class="text-sm font-medium capitalize whitespace-nowrap"
-                                >
-                                    {{ $t("menu.change_password") }}
-                                </span>
-                            </router-link>
-
-                            <router-link
-                                class="flex items-center gap-3 px-4 py-2 transition-all duration-500 hover:bg-gray-100"
-                                :to="{ name: 'frontend.account.address' }"
-                            >
-                                <i
-                                    class="text-sm text-[#A0A3BD] lab-fill-location"
-                                ></i>
-                                <span
-                                    class="text-sm font-medium capitalize whitespace-nowrap"
-                                >
-                                    {{ $t("menu.address") }}
-                                </span>
-                            </router-link>
-
-                            <button
-                                @click.prevent="logout()"
-                                class="flex items-center gap-3 px-4 py-2 transition-all duration-500 hover:bg-gray-100"
-                            >
-                                <i
-                                    class="text-sm text-[#A0A3BD] lab-fill-logout"
-                                ></i>
-                                <span
-                                    class="text-sm font-medium capitalize whitespace-nowrap"
-                                >
-                                    {{ $t("button.logout") }}
-                                </span>
-                            </button>
-                        </nav>
-                    </div>
-
-                    <div
-                        v-else
-                        class="w-64 absolute top-15 ltr:-right-10 rtl:-left-10 z-10 p-4 rounded-2xl overflow-hidden shadow-card bg-white transition-all duration-300 origin-top scale-y-0 group-hover:scale-y-100"
-                    >
-                        <router-link
-                            class="!text-primary !bg-[#FFF4F1] w-full text-center h-12 leading-12 font-semibold tracking-wide rounded-full whitespace-nowrap"
-                            :to="{ name: 'auth.signup' }"
-                        >
-                            {{ $t("button.register_your_account") }}
-                        </router-link>
-                        <span
-                            class="block font-medium uppercase text-center py-3"
-                            >{{ $t("label.or") }}</span
-                        >
-                        <router-link
-                            class="w-full text-center h-12 leading-12 font-semibold tracking-wide rounded-full whitespace-nowrap text-white bg-primary"
-                            :to="{ name: 'auth.login' }"
-                        >
-                            {{ $t("button.login_to_your_account") }}
-                        </router-link>
-                    </div>
+                    </transition>
                 </div>
                 <!-- My Account End -->
 
-                <!-- Card Button Start -->
+                <!-- Cart Button Start -->
                 <button
                     @click.prevent="showTarget('cart-canvas', 'canvas-active')"
                     type="button"
                     class="hidden lg:block flex-shrink-0 relative"
                 >
-                    <i
-                        class="lab-line-bag text-xl w-10 h-10 !leading-10 text-center rounded-full bg-secondary text-white"
-                    ></i>
+                    <i class="lab-line-bag text-xl w-10 h-10 !leading-10 text-center rounded-full bg-secondary text-white"></i>
                     <span
                         v-if="carts.length > 0"
                         class="absolute top-4 ltr:right-1 rtl:left-1 text-[10px] font-medium h-4 px-1 leading-[14px] text-center rounded-full border border-heading text-white bg-primary"
@@ -526,23 +326,8 @@
                         {{ carts.length }}
                     </span>
                 </button>
-                <!-- Card Button End -->
+                <!-- Cart Button End -->
             </div>
-            <!-- Mobile Search Start -->
-            <form
-                @submit.prevent="search"
-                class="place-item-center justify-center hidden md:w-full lg:w-96 h-10 rounded-3xl lg:flex items-center gap-2 px-4 pb-2 border border-gray-100 bg-gray-100 transition-all duration-300 focus-within:border-primary focus-within:bg-white mb-3"
-                style="margin: 0 auto"
-            >
-                <button class="lab-line-search text-lg flex-shrink-0"></button>
-                <input
-                    v-model="searchProduct"
-                    class="w-full h-full"
-                    type="search"
-                    :placeholder="$t('label.search') + '...'"
-                />
-            </form>
-            <!-- Mobile Search Start -->
         </div>
     </header>
 
@@ -550,7 +335,7 @@
     <form
         @submit.prevent="search"
         id="search"
-        class="w-full lg:w-auto fixed inset-0 z-30 py-5 px-4 bg-white transition-all duration-500 origin-top scale-y-0"
+        class="w-full lg:w-auto fixed inset-0 z-50 py-5 px-4 bg-white transition-all duration-500 origin-top scale-y-0"
     >
         <div class="flex items-center justify-between mb-4">
             <router-link
@@ -583,91 +368,46 @@
                 :placeholder="$t('label.search') + '...'"
             />
         </div>
-        <div
-            class="lg:hidden h-[calc(100vh_-_140px)] rounded-xl overflow-y-auto p-4 bg-gray-100"
-        >
-            <ul v-if="searchProductLists.length > 0" id="searchProductLists">
-                <li
-                    :key="searchProductList.name"
-                    class="py-1 hover:px-2 whitespace-nowrap overflow-hidden text-ellipsis rounded-lg transition-all duration-300 hover:bg-white hover:text-primary"
-                    @click.prevent="goSearchProduct(searchProductList.slug)"
-                    v-for="searchProductList in searchProductLists"
-                >
-                    {{ searchProductList.name }}
-                </li>
-            </ul>
-        </div>
+        <ul class="search-product-list" v-if="searchProductLists.length > 0">
+            <li
+                v-for="product in searchProductLists"
+                :key="product.id"
+                class="flex items-center gap-3 py-2 border-b border-gray-100 last:border-none cursor-pointer hover:bg-gray-50 px-2 rounded"
+                @click="goSearchProduct(product.slug)"
+            >
+                <img :src="product.thumb" alt="product" class="w-12 h-12 rounded object-cover" />
+                <div>
+                    <h4 class="text-sm font-medium capitalize">{{ product.name }}</h4>
+                    <span class="text-xs text-primary font-semibold">{{ product.currency_price }}</span>
+                </div>
+            </li>
+        </ul>
     </form>
     <!-- Mobile Search End -->
 
-    <!-- Notification Start -->
-    <div
-        id="order-modal"
-        v-if="orderNotificationStatus"
-        ref="orderNotificationModal"
-        class="modal active ff-modal"
-    >
-        <div class="modal-dialog max-w-[360px] p-6 text-center relative">
-            <button
-                @click.prevent="
-                    closeOrderNotificationModal('order-modal', 'modal-active')
-                "
-                class="modal-close absolute top-4 right-4"
-            >
-                <i class="fa-regular fa-circle-xmark"></i>
-            </button>
-            <h3 class="text-[18px] font-semibold leading-8 mb-6">
-                {{ orderNotificationMessage }}
-                <span class="block">{{
-                    $t("message.please_check_your_order_list")
-                }}</span>
-            </h3>
-            <router-link
-                :to="{ path: '/admin/' + orderNotification.url }"
-                class="db-btn h-[38px] shadow-[0px_6px_10px_rgba(255,_0,_107,_0.24)] bg-primary text-white"
-            >
-                {{ $t("button.let_me_check") }}
-            </router-link>
-        </div>
-    </div>
-    <!-- Notification End -->
+    <!-- Spacer for sticky header -->
+    <div v-if="isSticky" class="h-[64px] lg:h-[64px]"></div>
 </template>
 
 <script>
-import statusEnum from "../../../enums/modules/statusEnum";
-import { onMounted, ref } from "vue";
 import targetService from "../../../services/targetService";
-import appService from "../../../services/appService";
 import activityEnum from "../../../enums/modules/activityEnum";
 import roleEnum from "../../../enums/modules/roleEnum";
-import MenuChildrenComponent from "../../frontend/components/MenuChildrenComponent";
-import orderTypeEnum from "../../../enums/modules/orderTypeEnum";
-import { initializeApp } from "firebase/app";
-import { getMessaging, getToken, onMessage } from "firebase/messaging";
-import _ from "lodash";
-import axios from "axios";
+import statusEnum from "../../../enums/modules/statusEnum";
+import MenuChildrenComponent from "../../frontend/components/MenuChildrenComponent.vue";
 
 export default {
-    name: "FrontendNavbarComponent",
-    components: { MenuChildrenComponent },
-    setup() {
-        const isSticky = ref();
-        onMounted(() => {
-            window.addEventListener("scroll", function () {
-                let windowScroll = this.scrollY;
-                if (windowScroll > 0) {
-                    isSticky.value = true;
-                } else {
-                    isSticky.value = false;
-                }
-            });
-        });
-        return { isSticky };
+    name: "FrontendNavBarComponent",
+    components: {
+        MenuChildrenComponent,
     },
     data() {
         return {
-            showDropdown: false, // Controls the visibility of the dropdown
-            activeTab: "", // Tracks the currently hovered category
+            isSticky: false,
+            showDropdown: false,
+            showAccount: false,
+            showLanguage: false,
+            activeTab: "",
             mydata: null,
             loading: {
                 isActive: false,
@@ -686,7 +426,6 @@ export default {
                 status: statusEnum.ACTIVE,
             },
             categoryTabStatus: false,
-            activeTab: null,
             searchProduct: "",
             orderNotificationStatus: false,
             orderNotificationMessage: "",
@@ -709,189 +448,49 @@ export default {
         setting: function () {
             return this.$store.getters["frontendSetting/lists"];
         },
-        language: function () {
-            return this.$store.getters["frontendLanguage/show"];
+        categories: function () {
+            return this.$store.getters["frontendProductCategory/trees"];
         },
         languages: function () {
             return this.$store.getters["frontendLanguage/lists"];
         },
-        categories: function () {
-            return this.$store.getters["frontendProductCategory/trees"];
-        },
-        wishlists: function () {
-            return this.$store.getters["frontendWishlist/lists"];
-        },
         carts: function () {
             return this.$store.getters["frontendCart/lists"];
+        },
+        currentLanguageCode: function () {
+            return this.$i18n.locale || 'en';
         },
     },
     mounted() {
         this.currentRoute = this.$route.path;
-        this.loading.isActive = true;
-        this.orderPermissionCheck();
-        this.$store
-            .dispatch("frontendSetting/lists")
-            .then((res) => {
-                this.defaultLanguage = res.data.data.site_default_language;
-                const globalState = this.$store.getters["globalState/lists"];
-                if (globalState.language_id > 0) {
-                    this.defaultLanguage = globalState.language_id;
-                }
-
-                this.loading.isActive = false;
-                this.$store
-                    .dispatch("frontendLanguage/lists", this.languageProps)
-                    .then()
-                    .catch();
-                this.$store
-                    .dispatch("frontendLanguage/show", this.defaultLanguage)
-                    .then((res) => {
-                        this.$i18n.locale = res.data.data.code;
-                        this.$store.dispatch("globalState/init", {
-                            language_code: res.data.data.code,
-                            display_mode: res.data.data.display_mode,
-                        });
-                    })
-                    .catch();
-
-                window.setTimeout(() => {
-                    this.$store.dispatch("frontendCart/initOrderType", {
-                        order_type: orderTypeEnum.DELIVERY,
-                    });
-
-                    if (
-                        this.$store.getters.authStatus &&
-                        res.data.data.notification_fcm_api_key &&
-                        res.data.data.notification_fcm_auth_domain &&
-                        res.data.data.notification_fcm_project_id &&
-                        res.data.data.notification_fcm_storage_bucket &&
-                        res.data.data.notification_fcm_messaging_sender_id &&
-                        res.data.data.notification_fcm_app_id &&
-                        res.data.data.notification_fcm_measurement_id
-                    ) {
-                        initializeApp({
-                            apiKey: res.data.data.notification_fcm_api_key,
-                            authDomain:
-                                res.data.data.notification_fcm_auth_domain,
-                            projectId:
-                                res.data.data.notification_fcm_project_id,
-                            storageBucket:
-                                res.data.data.notification_fcm_storage_bucket,
-                            messagingSenderId:
-                                res.data.data
-                                    .notification_fcm_messaging_sender_id,
-                            appId: res.data.data.notification_fcm_app_id,
-                            measurementId:
-                                res.data.data.notification_fcm_measurement_id,
-                        });
-                        const messaging = getMessaging();
-
-                        Notification.requestPermission().then((permission) => {
-                            if (permission === "granted") {
-                                getToken(messaging, {
-                                    vapidKey:
-                                        res.data.data
-                                            .notification_fcm_public_vapid_key,
-                                })
-                                    .then((currentToken) => {
-                                        if (currentToken) {
-                                            axios
-                                                .post(
-                                                    "/frontend/device-token/web",
-                                                    { token: currentToken }
-                                                )
-                                                .then()
-                                                .catch((error) => {
-                                                    if (
-                                                        error.response.data
-                                                            .message ===
-                                                        "Unauthenticated."
-                                                    ) {
-                                                        this.$store.dispatch(
-                                                            "loginDataReset"
-                                                        );
-                                                    }
-                                                });
-                                        }
-                                    })
-                                    .catch();
-                            }
-                        });
-
-                        onMessage(messaging, (payload) => {
-                            const notificationTitle =
-                                payload.notification.title;
-                            const notificationOptions = {
-                                body: payload.notification.body,
-                                icon: "/images/required/firebase-logo.png",
-                            };
-                            new Notification(
-                                notificationTitle,
-                                notificationOptions
-                            );
-
-                            if (
-                                payload.data.topicName === "new-order-found" &&
-                                this.orderNotification.permission
-                            ) {
-                                this.orderNotificationStatus = true;
-                                this.orderNotificationMessage =
-                                    payload.notification.body;
-                                const audio = new Audio(
-                                    res.data.data.notification_audio
-                                );
-                                audio.play();
-                            }
-                        });
-                    }
-                }, 3000);
-
-                this.loading.isActive = false;
-            })
-            .catch((err) => {
-                this.loading.isActive = false;
-            });
-
-        this.loading.isActive = true;
-        this.$store
-            .dispatch("frontendProductCategory/trees")
-            .then((res) => {
-                this.loading.isActive = false;
-            })
-            .catch((err) => {
-                this.loading.isActive = false;
-            });
-
-        this.loading.isActive = true;
-        this.$store
-            .dispatch("frontendWishlist/lists")
-            .then((res) => {
-                this.loading.isActive = false;
-            })
-            .catch((err) => {
-                this.loading.isActive = false;
-            });
+        this.handleScroll();
+        window.addEventListener("scroll", this.handleScroll);
+        
+        // Set initial active tab if categories exist
+        if (this.categories.length > 0) {
+            this.activeTab = "category_" + this.categories[0].slug;
+        }
+        
+        // Load languages if not already loaded
+        if (this.languages.length === 0) {
+            this.$store.dispatch("frontendLanguage/lists", this.languageProps);
+        }
+        
+        // Set default language from store
+        const globalState = this.$store.getters["globalState/lists"];
+        if (globalState && globalState.language_id) {
+            this.defaultLanguage = globalState.language_id;
+        }
+    },
+    beforeUnmount() {
+        window.removeEventListener("scroll", this.handleScroll);
     },
     methods: {
-        handleVendors() {
-            window.location.href = "https://partner.zotehapa.com";
+        handleScroll() {
+            this.isSticky = window.scrollY > 100;
         },
         handleCategoryClick(slug) {
-            // Use Vue Router to navigate programmatically
-            // Ensure the dropdown stays open
-            this.showDropdown = true;
-
-            // Optionally preserve activeTab
             this.activeTab = "category_" + slug;
-        },
-        showTarget: function (id, cClass) {
-            targetService.showTarget(id, cClass);
-        },
-        hideTarget: function (id, cClass) {
-            targetService.hideTarget(id, cClass);
-        },
-        textShortener: function (text, number = 30) {
-            return appService.textShortener(text, number);
         },
         checkIsPathAndRoutePathSame(path) {
             if (this.currentRoute === path) {
@@ -899,6 +498,7 @@ export default {
             }
         },
         changeLanguage: function (id, code, mode) {
+            this.showLanguage = false;
             this.defaultLanguage = id;
             this.$store
                 .dispatch("globalState/set", {
@@ -911,10 +511,16 @@ export default {
                         .dispatch("frontendLanguage/show", id)
                         .then((res) => {
                             this.$i18n.locale = res.data.data.code;
+                            // Reload the page to apply language changes
+                            window.location.reload();
                         })
-                        .catch();
+                        .catch((err) => {
+                            console.error('Language change error:', err);
+                        });
                 })
-                .catch();
+                .catch((err) => {
+                    console.error('Global state error:', err);
+                });
         },
         logout: function () {
             this.$store
@@ -934,34 +540,19 @@ export default {
                     query: { name: this.searchProduct },
                 });
                 this.searchProduct = "";
-                this.hideTarget("search", "search-active");
+                targetService.hideTarget("search", "search-active");
             }
-        },
-        orderPermissionCheck: function () {
-            const permissions = this.$store.getters.authPermission;
-            if (permissions.length > 0) {
-                _.forEach(permissions, (permission) => {
-                    if (permission.name === "online-orders") {
-                        if (permission.access === true) {
-                            this.orderNotification.permission = true;
-                            this.orderNotification.url = permission.url;
-                        }
-                    }
-                });
-            }
-        },
-        closeOrderNotificationModal: function (id, cClass) {
-            targetService.hideTarget(id, cClass);
-            this.orderNotificationStatus = false;
         },
         searchElement: function () {
-            if (this.searchProduct && this.searchProduct.length > 2) {
-                let url = `frontend/product`;
-                url =
-                    url +
-                    appService.requestHandler({ name: this.searchProduct });
-                axios
-                    .get(url)
+            if (
+                typeof this.searchProduct !== "undefined" &&
+                this.searchProduct !== ""
+            ) {
+                this.$store
+                    .dispatch("frontendProduct/simpleSearch", {
+                        name: this.searchProduct,
+                        status: statusEnum.ACTIVE,
+                    })
                     .then((res) => {
                         this.searchProductLists = res.data.data;
                     })
@@ -969,6 +560,12 @@ export default {
             } else {
                 this.searchProductLists = [];
             }
+        },
+        showTarget: function (id, cClass) {
+            targetService.showTarget(id, cClass);
+        },
+        hideTarget: function (id, cClass) {
+            targetService.hideTarget(id, cClass);
         },
         goSearchProduct: function (slug) {
             targetService.hideTarget("search", "search-active");
@@ -982,11 +579,19 @@ export default {
         $route(to, from) {
             this.currentRoute = to.path;
         },
+        categories: {
+            handler(newCategories) {
+                if (newCategories.length > 0 && !this.activeTab) {
+                    this.activeTab = "category_" + newCategories[0].slug;
+                }
+            },
+            immediate: true,
+        },
     },
 };
 </script>
 
-<style lang="css">
+<style scoped>
 .fade-enter-active,
 .fade-leave-active {
     transition: opacity 0.3s;
@@ -994,5 +599,66 @@ export default {
 .fade-enter-from,
 .fade-leave-to {
     opacity: 0;
+}
+
+.header-nav {
+    @apply flex items-center;
+}
+
+.header-nav-list {
+    @apply flex items-center gap-1;
+}
+
+.header-nav-item {
+    @apply relative;
+}
+
+.header-nav-menu {
+    @apply block px-4 py-5 text-sm font-semibold capitalize text-heading transition-all duration-300;
+}
+
+.header-nav-menu:hover,
+.header-nav-menu.router-link-active,
+.header-nav-menu.router-link-exact-active {
+    @apply text-primary;
+}
+
+.header-nav-menu.down-arrow::after {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    margin-left: 6px;
+    vertical-align: middle;
+    border-top: 5px solid currentColor;
+    border-right: 5px solid transparent;
+    border-left: 5px solid transparent;
+}
+
+.thin-scrolling {
+    overflow-y: auto;
+}
+
+.thin-scrolling::-webkit-scrollbar {
+    width: 4px;
+}
+
+.thin-scrolling::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.thin-scrolling::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+.thin-scrolling::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}
+
+.search-product-list {
+    max-height: 400px;
+    overflow-y: auto;
 }
 </style>

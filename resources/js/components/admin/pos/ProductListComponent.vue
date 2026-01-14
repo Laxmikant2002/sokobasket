@@ -1,7 +1,8 @@
 <template>
     <div
         class="grid gap-3 sm:gap-[18px] grid-cols-[repeat(auto-fill,_minmax(140px,_1fr))] sm:grid-cols-[repeat(auto-fill,_minmax(185px,_1fr))] mb-8 md:mb-0">
-        <div v-if="products.length > 0" v-for="product in products" @click.prevent="handleProductModal(product)"
+        <template v-if="products.length > 0">
+        <div v-for="product in products" :key="product.id" @click.prevent="handleProductModal(product)"
             data-modal="#modal"
             class="sm:p-2 rounded-2xl sm:shadow-card transition-all duration-300 sm:hover:shadow-hover group bg-white cursor-pointer">
             <div class="relative overflow-hidden rounded-xl isolate">
@@ -48,6 +49,7 @@
                 </h4>
             </div>
         </div>
+        </template>
     </div>
 
 
@@ -75,7 +77,10 @@ export default {
         ProductDetailsComponent
     },
     props: {
-        "products": "object",
+        products: {
+            type: Array,
+            default: () => []
+        }
     },
     data() {
         return {

@@ -1,5 +1,6 @@
 <template>
-    <div v-if="products.length > 0" v-for="product in products"
+    <template v-if="products.length > 0">
+    <div v-for="product in products" :key="product.id"
         class="sm:p-2 rounded-2xl sm:shadow-card transition-all duration-300 sm:hover:shadow-hover group">
         <div class="relative overflow-hidden rounded-xl isolate">
             <label
@@ -46,6 +47,7 @@
             </h4>
         </div>
     </div>
+    </template>
 </template>
 
 <script>
@@ -57,7 +59,10 @@ export default {
         starRating
     },
     props: {
-        "products": "object",
+        products: {
+            type: Array,
+            default: () => []
+        }
     },
     data() {
         return {
