@@ -218,12 +218,19 @@ class CountryCodeService
         try {
             if (isset(self::$countries[$country])) {
                 $data = self::$countries[$country];
-                return (object)[
-                    'cca3' => $country,
-                    'name' => ['common' => $data['name']],
-                    'calling_codes' => [$data['calling_code']],
-                    'flag' => ['emoji' => $data['flag']],
+                // Create proper object structure matching what CountryCodeResource expects
+                $result = new \stdClass();
+                $result->cca3 = $country;
+                $result->name = (object)['common' => $data['name']];
+                $result->calling_codes = [$data['calling_code']];
+                $result->flag = (object)[
+                    'emoji' => $data['flag'],
+                    'svg' => '',
+                    'svg_path' => ''
                 ];
+                $result->capital_rinvex = '';
+                $result->demonym = '';
+                return $result;
             }
             return null;
         } catch (Exception $exception) {
