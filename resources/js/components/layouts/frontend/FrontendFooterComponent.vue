@@ -107,7 +107,7 @@
                                         params: { slug: supportPage.slug },
                                     }"
                                 >
-                                    {{ $t(`label.${supportPage.title}`) }}
+                                    {{ supportPage.title }}
                                 </router-link>
                             </nav>
                         </div>
@@ -129,7 +129,7 @@
                                         params: { slug: legalPage.slug },
                                     }"
                                 >
-                                    {{ $t(`label.${legalPage.title}`) }}
+                                    {{ legalPage.title }}
                                 </router-link>
                             </nav>
                         </div>
@@ -147,9 +147,7 @@
                                     <span
                                         class="text-sm font-medium text-white"
                                         >{{
-                                            $t(
-                                                `label.${setting.company_address}`
-                                            )
+                                            setting.company_address
                                         }}</span
                                     >
                                 </li>

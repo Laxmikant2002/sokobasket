@@ -117,7 +117,7 @@ use Illuminate\Support\Facades\Route;
  * |
  */
 
-Route::post('/chat', [ChatbotController::class, 'handleChat']);
+Route::post('/chat', [ChatbotController::class, 'handleChat'])->middleware(['installed', 'apiKey']);
 
 Route::match(['get', 'post'], '/login', function () {
     return response()->json(['errors' => 'unauthenticated'], 401);

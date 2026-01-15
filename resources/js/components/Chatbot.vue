@@ -184,8 +184,6 @@
 </template>
 
 <script>
-import axios from "axios";
-
 export default {
     data() {
         return {
@@ -221,7 +219,7 @@ export default {
             this.scrollToBottom();
 
             try {
-                const response = await axios.post("/chat", {
+                const response = await window.axios.post("/chat", {
                     message: this.userInput,
                     language: this.selectedLanguage,
                 });

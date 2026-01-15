@@ -5,7 +5,7 @@
                 <h2
                     class="text-[26px] leading-10 font-semibold capitalize mb-2"
                 >
-                    {{ $t(`label.${page.title}`) }}
+                    {{ page.title }}
                 </h2>
                 <div v-if="page.image" class="w-full mb-6">
                     <img :src="page.image" alt="image" />

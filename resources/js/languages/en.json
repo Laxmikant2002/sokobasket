@@ -106,6 +106,7 @@
         "previous": "Previous",
         "next": "Next",
         "sign_in": "Sign In",
+        "my_account": "My Account",
         "email": "Email",
         "password": "Password",
         "remember_me": "Remember me",
@@ -666,7 +667,10 @@
         "support_24_7_desc" : "Always here to help",
         "newsletter_title" : "Join Our Newsletter",
         "newsletter_subtitle" : "Subscribe and get 10% off your first order",
-        "more" : "more"
+        "more" : "more",
+        "empty_cart_title" : "Your cart is empty",
+        "empty_cart_message" : "Looks like you haven't added anything yet",
+        "vendor_site" : "Become a Vendor"
     },
     "button": {
         "add": "Add",
@@ -768,7 +772,8 @@
         "shop_all" : "Shop All",
         "browse_all_categories" : "Browse All Categories",
         "shop_now" : "Shop Now",
-        "quick_view" : "Quick View"
+        "quick_view" : "Quick View",
+        "start_shopping" : "Start Shopping"
     },
     "number": {
         "10": "10",
