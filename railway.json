@@ -1,11 +1,8 @@
 {
   "build": {
-    "builder": "NIXPACKS"
+    "builder": "dockerfile"
   },
   "deploy": {
     "startCommand": "php artisan serve --host=0.0.0.0 --port=$PORT"
-  },
-  "variables": {
-    "PHP_VERSION": "8.2"
   }
 }
