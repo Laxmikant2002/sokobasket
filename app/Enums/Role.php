@@ -1,26 +1,20 @@
 <?php
 
-
-
 namespace App\Enums;
 
-
-
+/**
+ * Canonical role names used throughout the application.
+ *
+ * These values must match the `name` column in the `roles` table
+ * so that Spatie\Permission can resolve them by name.
+ */
 interface Role
-
 {
-
-    const ADMIN        = 1;
-
-    const CUSTOMER     = 2;
-
-    const MANAGER      = 3;
-
-    const POS_OPERATOR = 4;
-
-    const STUFF        = 5;
-
-    const VENDOR       = 6;
-
+    public const ADMIN        = 'Admin';
+    public const CUSTOMER     = 'Customer';
+    public const MANAGER      = 'Manager';
+    public const POS_OPERATOR = 'POS Operator';
+    public const STUFF        = 'Stuff';
+    public const VENDOR       = 'Vendor';
 }
 

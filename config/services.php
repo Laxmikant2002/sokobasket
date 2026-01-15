@@ -74,5 +74,20 @@ return [
 
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | First-party API configuration
+    |--------------------------------------------------------------------------
+    |
+    | Central place for application API configuration such as shared keys
+    | used by middleware. The key is read via config() rather than env()
+    | calls in the request lifecycle for better testability.
+    |
+    */
+
+    'api' => [
+        'key' => env('API_KEY'),
+    ],
+
 ];
 
