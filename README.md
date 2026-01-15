@@ -5,7 +5,7 @@ A full-featured e-commerce platform built with Laravel 10 and Vue.js 3.
 ## 🚀 Quick Start
 
 ### Prerequisites
-- PHP 8.1+
+- PHP 8.2+
 - MySQL 5.7+
 - Composer
 - Node.js & npm
@@ -89,7 +89,7 @@ New-NetFirewallRule -DisplayName "Laravel Dev Server" -Direction Inbound -LocalP
 
 ## 🛠️ Tech Stack
 
-- **Backend**: Laravel 10.48.28 (PHP 8.1+)
+- **Backend**: Laravel 10.48.28 (PHP 8.2+)
 - **Frontend**: Vue.js 3 with Vuex
 - **Database**: MySQL
 - **UI**: Tailwind CSS
