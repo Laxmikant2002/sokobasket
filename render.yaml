@@ -32,7 +32,7 @@ services:
           name: sokobasket-db
           property: port
       - key: DB_DATABASE
-          fromDatabase:
+        fromDatabase:
           name: sokobasket-db
           property: database
       - key: DB_USERNAME
