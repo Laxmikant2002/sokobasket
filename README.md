@@ -98,6 +98,8 @@ New-NetFirewallRule -DisplayName "Laravel Dev Server" -Direction Inbound -LocalP
 ## 📚 Documentation
 
 - [Deployment Guide](DEPLOYMENT.md)
+- [Quick Deployment Commands](DEPLOYMENT_COMMANDS.md)
+- [Deployment Checklist](DEPLOYMENT_CHECKLIST.md)
 - [Database Seeding](DATABASE_SEEDING.md)
 - [Implementation Summary](IMPLEMENTATION_SUMMARY.md)
 

@@ -211,14 +211,44 @@ ls -la /var/www/sokobasket/storage
 ls -la /var/www/sokobasket/bootstrap/cache
 ```
 
-### 10. Post-Deployment Tasks
+### 11. Render Deployment (Alternative to VPS)
 
-1. Visit: `https://yourdomain.com/admin`
-2. Login with: `admin@example.com` / `123456`
-3. Change default password immediately
-4. Configure payment gateways
-5. Set up email settings
-6. Configure site settings
+If you're using Render instead of a VPS:
+
+1. **Create Render Web Service**
+   - Connect your GitHub repository
+   - Select the `deployment` branch
+   - Set build command: `composer install --no-dev && npm install && npm run production`
+   - Set start command: `php artisan serve --host=0.0.0.0 --port=$PORT`
+
+2. **Configure Environment Variables**
+   Add the TiDB Cloud variables listed above in Render dashboard
+
+3. **Database Migration**
+   After deployment, use Render's shell to run:
+   ```bash
+   php artisan migrate --seed
+   ```
+
+4. **SSL Certificate**
+   Render provides automatic SSL certificates for all services
+
+### 12. Migration Commands
+
+After setting up the database connection:
+
+```bash
+# Run migrations to create tables
+php artisan migrate
+
+# Seed the database with sample data
+php artisan db:seed
+
+# Or do both at once
+php artisan migrate --seed
+```
+
+**Important:** Always backup your database before running migrations in production!
 
 ---
 
@@ -297,11 +327,36 @@ Your database is already configured with these credentials:
 HOST: gateway01.ap-southeast-1.prod.aws.tidbcloud.com
 PORT: 4000
 USERNAME: UkZbE1QT3qbF87G.root
-PASSWORD: KbdVppekIONgHAs8
+PASSWORD: FhAh0ha5HewvLOeA
 DATABASE: test
 ```
 
-These credentials are already set in `.env.production` file.
+### For Render Deployment
+
+Add these environment variables in your Render dashboard:
+
+| Variable Name | Value |
+| --- | --- |
+| **DB_CONNECTION** | `mysql` |
+| **DB_HOST** | `gateway01.ap-southeast-1.prod.aws.tidbcloud.com` |
+| **DB_PORT** | `4000` |
+| **DB_DATABASE** | `test` |
+| **DB_USERNAME** | `UkZbE1QT3qbF87G.root` |
+| **DB_PASSWORD** | `FhAh0ha5HewvLOeA` |
+| **MYSQL_ATTR_SSL_CA** | `/etc/ssl/certs/ca-certificates.crt` |
+
+### For Local Development (Optional)
+
+If you want to test locally with cloud database, update your `.env` file:
+
+```ini
+DB_CONNECTION=mysql
+DB_HOST=gateway01.ap-southeast-1.prod.aws.tidbcloud.com
+DB_PORT=4000
+DB_DATABASE=test
+DB_USERNAME=UkZbE1QT3qbF87G.root
+DB_PASSWORD=FhAh0ha5HewvLOeA
+```
 
 ---
 

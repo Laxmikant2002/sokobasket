@@ -1,11 +1,12 @@
 # ✅ Sokobasket Production Deployment Checklist
 
 ## Pre-Deployment Preparation
-- [ ] Domain purchased and DNS configured
-- [ ] VPS/Server provisioned (Ubuntu 20.04+ recommended)
-- [ ] SSH access configured
-- [ ] Firewall configured (allow SSH, HTTP, HTTPS)
+- [ ] Domain purchased and DNS configured (for VPS) OR Render account ready
+- [ ] VPS/Server provisioned (Ubuntu 20.04+ recommended) OR Render service created
+- [ ] SSH access configured (for VPS)
+- [ ] Firewall configured (allow SSH, HTTP, HTTPS) (for VPS)
 - [ ] Database credentials ready (TiDB Cloud configured)
+- [ ] GitHub repository accessible
 
 ## Server Setup
 - [ ] Update system packages (`sudo apt update && sudo apt upgrade`)
@@ -17,20 +18,22 @@
 - [ ] Configure PHP-FPM (if using Nginx)
 
 ## Application Deployment
-- [ ] Clone deployment branch: `git clone -b deployment https://github.com/Laxmikant2002/sokobasket.git`
-- [ ] Set proper file permissions
-- [ ] Copy `.env.production` to `.env`
-- [ ] Update `.env` with:
-  - [ ] Domain name
+- [ ] **For VPS:** Clone deployment branch: `git clone -b deployment https://github.com/Laxmikant2002/sokobasket.git`
+- [ ] **For Render:** Connect GitHub repository and select `deployment` branch
+- [ ] Set proper file permissions (for VPS)
+- [ ] Copy `.env.production` to `.env` (for VPS) OR configure environment variables in Render
+- [ ] Update configuration with:
+  - [ ] Domain name (for VPS)
   - [ ] Database credentials (TiDB Cloud)
   - [ ] Email settings
   - [ ] Payment gateway keys
-- [ ] Generate application key: `php artisan key:generate`
+- [ ] Generate application key: `php artisan key:generate` (for VPS)
 
 ## Dependencies & Database
 - [ ] Install PHP dependencies: `composer install --no-dev --optimize-autoloader`
 - [ ] Install Node dependencies: `npm install`
-- [ ] Run database migrations: `php artisan migrate --seed`
+- [ ] **For VPS:** Run database migrations: `php artisan migrate --seed`
+- [ ] **For Render:** Migrations will run automatically if configured in build command, or run manually via SSH
 - [ ] Create storage symlink: `php artisan storage:link`
 
 ## Assets & Optimization
@@ -41,17 +44,19 @@
 - [ ] Optimize Composer autoloader: `composer dump-autoload --optimize`
 
 ## Web Server Configuration
-- [ ] Configure Apache/Nginx virtual host
-- [ ] Set document root to `/path/to/sokobasket/public`
-- [ ] Enable URL rewriting
-- [ ] Set proper file permissions for web server user
+- [ ] **For VPS:** Configure Apache/Nginx virtual host
+- [ ] **For VPS:** Set document root to `/path/to/sokobasket/public`
+- [ ] **For VPS:** Enable URL rewriting
+- [ ] **For VPS:** Set proper file permissions for web server user
+- [ ] **For Render:** Web server configuration is handled automatically
 - [ ] Test web server configuration
 
 ## SSL & Security
-- [ ] Install SSL certificate (Let's Encrypt recommended)
-- [ ] Redirect HTTP to HTTPS
-- [ ] Configure firewall rules
-- [ ] Secure `.env` file permissions (600)
+- [ ] **For VPS:** Install SSL certificate (Let's Encrypt recommended)
+- [ ] **For VPS:** Redirect HTTP to HTTPS
+- [ ] **For Render:** SSL certificate is provided automatically
+- [ ] Configure firewall rules (for VPS)
+- [ ] Secure `.env` file permissions (600) (for VPS)
 - [ ] Set up log rotation
 
 ## Testing & Verification
