@@ -1,8 +1,8 @@
 # Use the official PHP image
-FROM php:8.1-apache
+FROM php:8.2-apache
 
 # Install required PHP extensions
-RUN docker-php-ext-install pdo pdo_mysql
+RUN docker-php-ext-install pdo pdo_mysql mysqli gd zip bcmath
 
 # Set the working directory
 WORKDIR /var/www/html
