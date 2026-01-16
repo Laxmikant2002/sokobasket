@@ -16,6 +16,11 @@ class ApiKeyMiddleware
      */
     public function handle(Request $request, Closure $next)
     {
+        // Allow all requests in local development
+        if (app()->environment('local')) {
+            return $next($request);
+        }
+
         $providedKey = $request->header('x-api-key');
         $configuredKey = config('services.api.key');
 

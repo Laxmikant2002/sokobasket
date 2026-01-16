@@ -1,13 +1,13 @@
 <?php return array (
   'anandsiddharth/laravel-paytm-wallet' => 
   array (
-    'providers' => 
-    array (
-      0 => 'Anand\\LaravelPaytmWallet\\PaytmWalletServiceProvider',
-    ),
     'aliases' => 
     array (
       'PaytmWallet' => 'Anand\\LaravelPaytmWallet\\Facades\\PaytmWallet',
+    ),
+    'providers' => 
+    array (
+      0 => 'Anand\\LaravelPaytmWallet\\PaytmWalletServiceProvider',
     ),
   ),
   'barryvdh/laravel-debugbar' => 
@@ -41,24 +41,24 @@
   ),
   'dipokhalder/laravel-env-editor' => 
   array (
-    'providers' => 
-    array (
-      0 => 'Dipokhalder\\EnvEditor\\EnvEditorServiceProvider',
-    ),
     'aliases' => 
     array (
       'EnvEditor' => 'Dipokhalder\\EnvEditor\\EnvEditorFacade',
     ),
+    'providers' => 
+    array (
+      0 => 'Dipokhalder\\EnvEditor\\EnvEditorServiceProvider',
+    ),
   ),
   'intervention/image' => 
   array (
-    'providers' => 
-    array (
-      0 => 'Intervention\\Image\\ImageServiceProvider',
-    ),
     'aliases' => 
     array (
       'Image' => 'Intervention\\Image\\Facades\\Image',
+    ),
+    'providers' => 
+    array (
+      0 => 'Intervention\\Image\\ImageServiceProvider',
     ),
   ),
   'karim007/laravel-bkash-tokenize' => 
@@ -74,13 +74,13 @@
   ),
   'kingflamez/laravelrave' => 
   array (
-    'providers' => 
-    array (
-      0 => 'KingFlamez\\Rave\\RaveServiceProvider',
-    ),
     'aliases' => 
     array (
       'Rave' => 'KingFlamez\\Rave\\Facades\\Rave',
+    ),
+    'providers' => 
+    array (
+      0 => 'KingFlamez\\Rave\\RaveServiceProvider',
     ),
   ),
   'laravel/sail' => 
@@ -111,15 +111,26 @@
       0 => 'LoveyCom\\CashFree\\CashFreeServiceProvider',
     ),
   ),
-  'mollie/laravel-mollie' => 
+  'maatwebsite/excel' => 
   array (
+    'aliases' => 
+    array (
+      'Excel' => 'Maatwebsite\\Excel\\Facades\\Excel',
+    ),
     'providers' => 
     array (
-      0 => 'Mollie\\Laravel\\MollieServiceProvider',
+      0 => 'Maatwebsite\\Excel\\ExcelServiceProvider',
     ),
+  ),
+  'mollie/laravel-mollie' => 
+  array (
     'aliases' => 
     array (
       'Mollie' => 'Mollie\\Laravel\\Facades\\Mollie',
+    ),
+    'providers' => 
+    array (
+      0 => 'Mollie\\Laravel\\MollieServiceProvider',
     ),
   ),
   'nesbot/carbon' => 
@@ -159,13 +170,13 @@
   ),
   'smartisan/laravel-settings' => 
   array (
-    'providers' => 
-    array (
-      0 => 'Smartisan\\Settings\\SettingsServiceProvider',
-    ),
     'aliases' => 
     array (
       'Settings' => 'Smartisan\\Settings\\Facades\\Settings',
+    ),
+    'providers' => 
+    array (
+      0 => 'Smartisan\\Settings\\SettingsServiceProvider',
     ),
   ),
   'spatie/laravel-ignition' => 

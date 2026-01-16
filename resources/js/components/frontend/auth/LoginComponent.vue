@@ -178,12 +178,16 @@ export default {
                 this.$store.dispatch('login', this.form).then((res) => {
                     this.loading.isActive = false;
                     alertService.success(res.data.message);
-                    if (this.carts.length > 0) {
+                    
+                    // Check user role and redirect accordingly
+                    const userRole = res.data.user.role_id;
+                    if (userRole === 'Admin' || userRole === 'Manager' || userRole === 'POS Operator') {
+                        router.push({name: "admin.dashboard"});
+                    } else if (this.carts.length > 0) {
                         router.push({name: "frontend.checkout"});
                     } else {
                         router.push({name: "frontend.home"});
                     }
-                    router.push({name: "frontend.home"});
                 }).catch((err) => {
                     this.loading.isActive = false;
                     this.errors           = err.response.data.errors;
