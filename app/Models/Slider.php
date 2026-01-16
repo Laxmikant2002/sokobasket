@@ -30,9 +30,24 @@ class Slider extends Model implements HasMedia
 
     public function getImageUrlAttribute(): string
     {
-        if ($this->hasMedia('slider')) {
-            return $this->getFirstMediaUrl('slider', 'cover');
+        // Use seeder images as primary source for modern implementation
+        $title = strtolower(str_replace(' ', '_', $this->title));
+        $display = env('DISPLAY', 'fashion');
+        $seederPath = "/images/seeder/slider/{$display}/{$title}.png";
+
+        // Check if seeder image exists
+        if (file_exists(public_path($seederPath))) {
+            return $seederPath;
         }
+
+        // Fallback to media library URL
+        if ($this->hasMedia('slider')) {
+            $mediaUrl = $this->getFirstMediaUrl('slider', 'cover');
+            if ($mediaUrl) {
+                return $mediaUrl;
+            }
+        }
+
         return '';
     }
 }
