@@ -33,10 +33,14 @@
             <SwiperSlide v-for="(slider, index) in sliders" :key="slider.id" class="relative">
                 <!-- Background Image Only -->
                 <div class="absolute inset-0 w-full h-full">
-                    <img
+                    <OptimizedImage
                         :src="slider.image_url"
                         :alt="slider.title || 'Hero Banner'"
-                        class="w-full h-full object-cover object-center"
+                        :loading="index === 0 ? 'eager' : 'lazy'"
+                        :fetchpriority="index === 0 ? 'high' : 'low'"
+                        :width="1920"
+                        :height="1080"
+                        img-class="w-full h-full object-cover object-center"
                     />
                 </div>
             </SwiperSlide>

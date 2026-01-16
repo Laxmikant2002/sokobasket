@@ -27,4 +27,12 @@ class Slider extends Model implements HasMedia
     {
         $this->addMediaConversion('cover')->crop('crop-center', 1126, 400)->keepOriginalImageFormat()->sharpen(10);
     }
+
+    public function getImageUrlAttribute(): string
+    {
+        if ($this->hasMedia('slider')) {
+            return $this->getFirstMediaUrl('slider', 'cover');
+        }
+        return '';
+    }
 }

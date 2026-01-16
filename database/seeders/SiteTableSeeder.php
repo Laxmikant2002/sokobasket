@@ -94,6 +94,20 @@ class SiteTableSeeder extends Seeder
 
             'vendor_site_url'                            => 'https://partner.sokobasket.com',
 
+            // Firebase Notification Configuration
+            'notification_fcm_api_key'                   => '',
+            'notification_fcm_auth_domain'               => '',
+            'notification_fcm_project_id'                => '',
+            'notification_fcm_storage_bucket'            => '',
+            'notification_fcm_messaging_sender_id'       => '',
+            'notification_fcm_app_id'                    => '',
+            'notification_fcm_measurement_id'            => '',
+            'notification_fcm_public_vapid_key'          => '',
+
+            // Cookies Configuration
+            'cookies_details_page_id'                    => null,
+            'cookies_summary'                            => '',
+
         ]);
 
 

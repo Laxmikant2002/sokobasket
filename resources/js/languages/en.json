@@ -1615,10 +1615,13 @@
     "Professional Service":"Professional Service",
     "Fast Delivery":"Fast Delivery",
     "Secure Payment":"Secure Payment",
+    "Quality & Savings":"Quality & Savings",
     "Biz kimiz":"Who are we?\nZotehapa.com is your e-commerce marketplace platform for Africa.",
     "Efficient customer support from passionate team":"Efficient customer support from passionate team...",
     "Fast and convenient door to door delivery":"Fast and convenient door to door delivery",
-    "Different secure payment methods available":"Different secure payment methods available.."
+    "Different secure payment methods":"Different secure payment methods",
+    "Different secure payment methods available":"Different secure payment methods available..",
+    "Comprehensive quality control and affordable prices":"Comprehensive quality control and affordable prices"
 },
 "trust": {
     "free_shipping": "Free Shipping",

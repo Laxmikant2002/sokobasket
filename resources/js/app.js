@@ -116,11 +116,14 @@ axios.interceptors.request.use(
 
 
 
+import OptimizedImage from "./components/global/OptimizedImage";
+
 /* End axios code */
 
 const app = createApp(DefaultComponent);
 
 app.component('vue-select', VueNextSelect)
+app.component('OptimizedImage', OptimizedImage)
 
 app.use(router)
 
