@@ -6,7 +6,6 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
-        "ext-http": "*",
         "anandsiddharth/laravel-paytm-wallet": "^2.0",
         "botman/botman": "*",
         "dipesh79/laravel-phonepe": "*",
